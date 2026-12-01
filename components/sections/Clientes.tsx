@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- web estática exportada: imágenes sin optimizador */
 
-// PENDIENTE: Brian pasa los logos de RE/MAX VIP y Keller Williams Paraguay; mientras tanto van como texto.
-const CLIENTES: { nombre: string; src?: string }[] = [
+// escala: algunos archivos traen margen blanco propio; se agrandan para igualar el tamaño visual
+const CLIENTES: { nombre: string; src?: string; escala?: string }[] = [
   { nombre: "Century 21 Seven", src: "/assets/logos/c21seven.jpeg" },
   { nombre: "RE/MAX Diamond", src: "/assets/logos/remaxdiamond.png" },
-  { nombre: "RE/MAX Impacta", src: "/assets/logos/remaximpacta.webp" },
-  { nombre: "RE/MAX VIP" },
-  { nombre: "Keller Williams Paraguay" },
+  { nombre: "RE/MAX Impacta", src: "/assets/logos/remaximpacta.webp", escala: "scale-[1.7]" },
+  { nombre: "RE/MAX VIP", src: "/assets/logos/remaxvip.png" },
+  { nombre: "Keller Williams Paraguay", src: "/assets/logos/kellerwilliams.png" },
 ];
 
 export function Clientes() {
@@ -25,7 +25,7 @@ export function Clientes() {
                   alt={c.nombre}
                   loading="lazy"
                   decoding="async"
-                  className="max-h-14 w-auto max-w-[140px] object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+                  className={`max-h-14 w-auto max-w-[140px] object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 ${c.escala ?? ""}`}
                 />
               ) : (
                 <span className="text-center font-display text-[15px] font-extrabold uppercase leading-tight tracking-[0.04em] text-gris">
