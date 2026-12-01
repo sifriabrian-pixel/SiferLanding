@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* Tokens de marca Sifer. Disponibles como variables CSS y como utilidades de
+   Tailwind: bg-navy, text-azul, border-linea, etc. */
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #13243a;
+  --navy-deep: #08111c;
+  --azul: #2762ea;
+  --azul-claro: #4a7ef5;
+  --azul-2: #232fc5;
+  --blanco: #ffffff;
+  --hueso: #f7f8fc;
+  --gris-claro: #eef1f8;
+  --gris: #6b7a99;
+  --gris-oscuro: #4b5874;
+  --texto: #0d1b2a;
+  --alerta: #b45309;
+  --ease-sifer: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-mid: var(--navy-mid);
+  --color-navy-deep: var(--navy-deep);
+  --color-azul: var(--azul);
+  --color-azul-claro: var(--azul-claro);
+  --color-azul-2: var(--azul-2);
+  --color-blanco: var(--blanco);
+  --color-hueso: var(--hueso);
+  --color-gris-claro: var(--gris-claro);
+  --color-gris: var(--gris);
+  --color-gris-oscuro: var(--gris-oscuro);
+  --color-texto: var(--texto);
+  --color-alerta: var(--alerta);
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --shadow-sifer: 0 16px 48px rgba(13, 27, 42, 0.18);
+  --shadow-azul: 0 12px 36px rgba(39, 98, 234, 0.28);
+  --ease-sifer: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--navy);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+}
+
+.h1-sifer {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+}
+
+.h2-sifer {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fondo geométrico sutil para secciones oscuras */
+.grid-geo {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+[data-tone="dark"] :focus-visible {
+  outline-color: var(--azul-claro);
+}
+[data-tone="dark"] [data-tone="light"] :focus-visible {
+  outline-color: var(--azul);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Entrada de secciones (ver components/ui/Reveal.tsx): una vez, 500 ms */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms var(--ease-sifer),
+    transform 500ms var(--ease-sifer);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Puntos de "escribiendo..." */
+@keyframes sifer-typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-22%);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: sifer-typing 1.2s var(--ease-sifer) infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Controles deslizables de la calculadora */
+input[type="range"].rango {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--azul) var(--pct, 50%), var(--gris-claro) var(--pct, 50%));
+  cursor: pointer;
+}
+input[type="range"].rango::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 3px solid var(--azul);
+  box-shadow: 0 2px 8px rgba(13, 27, 42, 0.2);
+}
+input[type="range"].rango::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 3px solid var(--azul);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .typing-dot {
+    animation: none;
+    opacity: 1;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
