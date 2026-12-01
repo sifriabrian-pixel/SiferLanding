@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown, Minus } from "lucide-react";
 import { useState } from "react";
-import { EJEMPLO_EQUIPO_TOTAL, PRECIOS } from "@/content/config";
+import { PRECIOS } from "@/content/config";
 import { Reveal } from "@/components/ui/Reveal";
 import { Encabezado, Section } from "@/components/ui/Section";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -64,9 +64,9 @@ function Valor({ v }: { v: Celda }) {
 
 function Lista({ items, dark }: { items: string[]; dark?: boolean }) {
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-2">
       {items.map((it) => (
-        <li key={it} className={cn("flex gap-2.5 text-[15px] leading-snug", dark ? "text-white/75" : "text-gris-oscuro")}>
+        <li key={it} className={cn("flex gap-2.5 text-[14.5px] leading-snug", dark ? "text-white/75" : "text-gris-oscuro")}>
           <Check className={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-azul-claro" : "text-azul")} strokeWidth={2.75} aria-hidden="true" />
           {it}
         </li>
@@ -79,36 +79,36 @@ export function Precios() {
   const [tablaAbierta, setTablaAbierta] = useState(false);
 
   return (
-    <Section id="precios" fondo="hueso" labelledBy="precios-titulo">
-      <Reveal>
-        <Encabezado id="precios-titulo" eyebrow="Precios" titulo="Elige según cómo trabaja tu oficina" bajada="Precios de lanzamiento en USD. Sin permanencia." />
+    <Section id="precios" fondo="hueso" labelledBy="precios-titulo" className="lg:pt-10">
+      <Reveal className="mx-auto max-w-[980px]">
+        <Encabezado id="precios-titulo" eyebrow="Precios" titulo="Elige según cómo trabaja tu oficina" bajada="Precios de lanzamiento en USD. Sin permanencia." className="max-w-none" />
       </Reveal>
 
-      <ul className="mx-auto mt-12 grid max-w-[980px] items-stretch gap-6 md:grid-cols-2">
+      <ul className="mx-auto mt-6 grid max-w-[980px] items-stretch gap-6 md:grid-cols-2">
         <Reveal as="li" className="flex">
-          <article aria-labelledby="plan-oficina" className="flex w-full flex-col rounded-[20px] border border-texto/10 bg-white p-7 md:p-8">
+          <article aria-labelledby="plan-oficina" className="flex w-full flex-col rounded-[20px] border border-texto/10 bg-white p-6">
             <h3 id="plan-oficina" className="font-display text-[22px] font-extrabold text-texto">
               Plan Oficina
             </h3>
             <p className="mt-1.5 text-[15px] text-gris">Para inmobiliarias que atienden por una línea central.</p>
-            <p className="mt-6 flex items-baseline gap-1.5">
-              <span className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.03em] text-texto">USD {oficina.base}</span>
+            <p className="mt-3 flex items-baseline gap-1.5">
+              <span className="tabular font-display text-[38px] font-extrabold leading-none tracking-[-0.03em] text-texto">USD {oficina.base}</span>
               <span className="text-[16px] font-semibold text-gris">/mes</span>
             </p>
             <p className="mt-2 text-[14.5px] text-gris-oscuro">hasta {oficina.leadsBase} leads nuevos por mes</p>
             <p className="tabular mt-1 text-[14px] text-gris">
               USD {oficina.alto}/mes hasta {oficina.leadsAlto} leads
             </p>
-            <div className="my-6 h-px bg-texto/10" />
+            <div className="my-4 h-px bg-texto/10" />
             <Lista items={INCLUYE_OFICINA} />
-            <div className="mt-auto pt-8">
+            <div className="mt-auto pt-5">
               <WhatsAppButton mensaje="B" origen="precio-oficina" label="Quiero el Plan Oficina" variant="bordeOscuro" className="w-full" />
             </div>
           </article>
         </Reveal>
 
         <Reveal as="li" delay={0.1} className="flex">
-          <article aria-labelledby="plan-equipo" data-tone="dark" className="relative flex w-full flex-col rounded-[20px] bg-navy p-7 text-white shadow-sifer md:p-8">
+          <article aria-labelledby="plan-equipo" data-tone="dark" className="relative flex w-full flex-col rounded-[20px] bg-navy p-6 text-white shadow-sifer md:p-7">
             <span className="absolute -top-3 left-7 rounded-full bg-azul px-3.5 py-1.5 font-display text-[11.5px] font-bold uppercase tracking-[0.08em] text-white">
               Para franquicias y equipos
             </span>
@@ -116,44 +116,42 @@ export function Precios() {
               Plan Equipo IA
             </h3>
             <p className="mt-1.5 text-[15px] text-white/60">Para equipos donde cada asesor trabaja su propia cartera.</p>
-            <p className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
-              <span className="tabular font-display text-[44px] font-extrabold leading-none tracking-[-0.03em]">USD {equipo.oficina}</span>
+            <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5">
+              <span className="tabular font-display text-[38px] font-extrabold leading-none tracking-[-0.03em]">USD {equipo.oficina}</span>
               <span className="text-[16px] font-semibold text-white/60">/mes por oficina</span>
             </p>
             <p className="mt-2 text-[14.5px] text-white/80">+ USD {equipo.porAsesor} por asesor conectado</p>
-            <p className="tabular mt-1 text-[14px] text-white/55">
-              Sin límite de leads. Ejemplo: {equipo.ejemploAsesores} asesores = USD {EJEMPLO_EQUIPO_TOTAL}/mes
-            </p>
-            <div className="my-6 h-px bg-white/10" />
-            <p className="mb-3 text-[15px] font-semibold">Todo lo del Plan Oficina, más:</p>
+            <p className="mt-1 text-[14px] text-white/55">Sin límite de leads.</p>
+            <div className="my-4 h-px bg-white/10" />
+            <p className="mb-2.5 text-[15px] font-semibold">Todo lo del Plan Oficina, más:</p>
             <Lista items={INCLUYE_EQUIPO} dark />
-            <div className="mt-auto pt-8">
+            <div className="mt-auto pt-5">
               <WhatsAppButton mensaje="C" origen="precio-equipo" label="Quiero el Plan Equipo IA" className="w-full" />
             </div>
           </article>
         </Reveal>
       </ul>
 
-      <p className="mt-10 text-center text-[16px] text-gris-oscuro">
+      <p className="mt-7 text-center text-[16px] text-gris-oscuro">
         ¿Más de {oficina.leadsAlto} leads por mes o varias sucursales?{" "}
         <a href={buildWaLink(waMensaje("A", "precio-medida"))} target="_blank" rel="noopener noreferrer" className="font-semibold text-azul underline underline-offset-4">
           Hablemos
         </a>
       </p>
 
-      <div className="mx-auto mt-10 max-w-[980px]">
+      <div className="mx-auto mt-6 max-w-[980px]">
         <button
           type="button"
           aria-expanded={tablaAbierta}
           aria-controls="tabla-planes"
           onClick={() => setTablaAbierta((v) => !v)}
-          className="flex min-h-12 w-full items-center justify-between rounded-[14px] border border-texto/10 bg-white px-5 font-display text-[15px] font-bold text-texto md:hidden"
+          className="flex min-h-12 w-full items-center justify-between rounded-[14px] border border-texto/10 bg-white px-5 font-display text-[15px] font-bold text-texto"
         >
           Comparar planes
           <ChevronDown className={cn("h-5 w-5 text-azul transition-transform duration-300", tablaAbierta && "rotate-180")} aria-hidden="true" />
         </button>
 
-        <div id="tabla-planes" className={cn("mt-3 overflow-x-auto rounded-[16px] border border-texto/10 bg-white md:mt-0 md:block", tablaAbierta ? "block" : "hidden")}>
+        <div id="tabla-planes" className={cn("mt-3 overflow-x-auto rounded-[16px] border border-texto/10 bg-white", tablaAbierta ? "block" : "hidden")}>
           <table className="w-full min-w-[520px] border-collapse text-[14px]">
             <caption className="sr-only">Comparación entre Plan Oficina y Plan Equipo IA</caption>
             <thead>

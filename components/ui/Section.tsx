@@ -31,7 +31,7 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       data-tone={dark ? "dark" : "light"}
-      className={cn(fondos[fondo], "relative py-20 md:py-28", className)}
+      className={cn(fondos[fondo], "relative py-16 md:py-20 lg:py-16", className)}
     >
       <div className={cn("relative mx-auto w-full max-w-[1200px] px-5 md:px-8", innerClassName)}>{children}</div>
     </section>
@@ -57,12 +57,12 @@ export function Encabezado({
   className?: string;
 }) {
   return (
-    <div className={cn(center && "mx-auto text-center", "max-w-[46rem]", className)}>
+    <div className={cn(center && "mx-auto text-center", "max-w-[52rem]", className)}>
       {eyebrow && <p className={cn("eyebrow", dark ? "text-azul-claro" : "text-azul")}>{eyebrow}</p>}
-      <h2 id={id} className={cn("h2-sifer mt-3", dark ? "text-white" : "text-texto")}>
+      <h2 id={id} className={cn("h2-sifer mt-2", dark ? "text-white" : "text-texto")}>
         {titulo}
       </h2>
-      {bajada && <p className={cn("mt-4 text-[17px] md:text-[18px]", dark ? "text-white/65" : "text-gris-oscuro")}>{bajada}</p>}
+      {bajada && <p className={cn("mt-3 text-[16px] md:text-[17px]", dark ? "text-white/65" : "text-gris-oscuro")}>{bajada}</p>}
     </div>
   );
 }

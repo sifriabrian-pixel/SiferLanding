@@ -46,8 +46,8 @@ export function PanelBroker({ className }: { className?: string }) {
       className={className}
       label="Ejemplo del panel del broker con datos de ejemplo: 128 leads atendidos, 97 % respondidos en menos de un minuto, 31 visitas agendadas, 3 leads sin tomar, 41 % atendidos fuera de horario, visitas por asesor, origen de los leads y dos alertas."
     >
-      <div ref={ref} className="rounded-[20px] border border-white/10 bg-navy-mid p-4 shadow-[0_24px_64px_rgba(0,0,0,.4)] md:p-6">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div ref={ref} className="rounded-[20px] border border-white/10 bg-navy-mid p-4 shadow-[0_24px_64px_rgba(0,0,0,.4)] md:p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
             <span className="font-display text-[16px] font-bold text-white">Panel de la oficina</span>
             <span className="text-[13px] text-white/50">· esta semana</span>
@@ -59,12 +59,12 @@ export function PanelBroker({ className }: { className?: string }) {
           {METRICAS.map((mt, i) => {
             const Icon = mt.icono;
             return (
-              <div key={mt.etiqueta} className={cn("rounded-[12px] bg-white/[0.05] p-3.5 md:p-4", i === 4 && "col-span-2 md:col-span-1")}>
+              <div key={mt.etiqueta} className={cn("rounded-[12px] bg-white/[0.05] p-3", i === 4 && "col-span-2 md:col-span-1")}>
                 <Icon className={cn("h-4 w-4", mt.alerta ? "text-amber-400" : "text-azul-claro")} strokeWidth={2} />
-                <p className={cn("mt-2.5 font-display text-[24px] font-extrabold leading-none md:text-[28px]", mt.alerta ? "text-amber-400" : "text-white")}>
+                <p className={cn("mt-1.5 font-display text-[22px] font-extrabold leading-none md:text-[24px]", mt.alerta ? "text-amber-400" : "text-white")}>
                   <CountUp valor={mt.valor} sufijo={mt.sufijo} className="tabular" />
                 </p>
-                <p className="mt-1.5 text-[12.5px] leading-snug text-white/60">{mt.etiqueta}</p>
+                <p className="mt-1 text-[12px] leading-snug text-white/60">{mt.etiqueta}</p>
               </div>
             );
           })}
@@ -73,7 +73,7 @@ export function PanelBroker({ className }: { className?: string }) {
         <div className="mt-3 grid gap-3 lg:grid-cols-[1.25fr_1fr]">
           <div className="rounded-[12px] bg-white/[0.05] p-4">
             <p className="text-[13.5px] font-semibold text-white">Visitas agendadas por asesor</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-2">
               {ASESORES.map((a, i) => (
                 <li key={a.nombre} className="grid grid-cols-[64px_1fr_28px] items-center gap-3 text-[13px]">
                   <span className="text-white/70">{a.nombre}</span>
@@ -94,9 +94,9 @@ export function PanelBroker({ className }: { className?: string }) {
 
           <div className="rounded-[12px] bg-white/[0.05] p-4">
             <p className="text-[13.5px] font-semibold text-white">De dónde vino</p>
-            <ul className="mt-3 divide-y divide-white/[0.06]">
+            <ul className="mt-2 divide-y divide-white/[0.06]">
               {ORIGENES.map((o) => (
-                <li key={o.nombre} className="flex items-center justify-between py-2 text-[13px]">
+                <li key={o.nombre} className="flex items-center justify-between py-1.5 text-[13px]">
                   <span className="text-white/70">{o.nombre}</span>
                   <span className="tabular font-semibold text-white">{o.leads} leads</span>
                 </li>
@@ -105,7 +105,7 @@ export function PanelBroker({ className }: { className?: string }) {
           </div>
         </div>
 
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 grid gap-2 lg:grid-cols-2">
           {ALERTAS.map((a, i) => (
             <m.li
               key={a}

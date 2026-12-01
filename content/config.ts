@@ -26,10 +26,8 @@ export const PORTALES = ["Zonaprop", "Argenprop", "Mercado Libre", "Inmuebles24"
 /** Precios de lanzamiento en USD. */
 export const PRECIOS = {
   oficina: { base: 200, leadsBase: 150, alto: 300, leadsAlto: 300 },
-  equipo: { oficina: 400, porAsesor: 60, ejemploAsesores: 5 },
+  equipo: { oficina: 400, porAsesor: 60 },
 } as const;
-
-export const EJEMPLO_EQUIPO_TOTAL = PRECIOS.equipo.oficina + PRECIOS.equipo.porAsesor * PRECIOS.equipo.ejemploAsesores;
 
 /** Calculadora de leads perdidos: valores iniciales y rangos. */
 export const CALCULADORA = {

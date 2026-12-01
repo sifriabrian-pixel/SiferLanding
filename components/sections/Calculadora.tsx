@@ -109,23 +109,20 @@ export function Calculadora() {
 
   return (
     <Section id="calculadora" fondo="hueso" labelledBy="calculadora-titulo">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-        <Reveal>
+      {/* Escritorio: título y resultado a la izquierda, controles a la derecha. Mobile: título, controles, resultado. */}
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-x-14 lg:gap-y-6">
+        <Reveal className="lg:col-start-1 lg:row-start-1">
           <Encabezado
             id="calculadora-titulo"
             eyebrow="Calculadora"
             titulo="¿Cuántas visitas se te escapan por mes?"
             bajada="Pon tus números. Es una estimación, no una promesa."
           />
-          <p className="mt-6 text-[14px] leading-relaxed text-gris">
-            Estimación con los números que cargaste. Supone que los leads contactados a tiempo se comportan como los que ya
-            contactas hoy.
-          </p>
         </Reveal>
 
-        <Reveal>
-          <div className="rounded-[18px] bg-white p-6 shadow-sifer md:p-8">
-            <div className="grid gap-7">
+        <Reveal className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <div className="rounded-[18px] bg-white p-6 shadow-sifer md:p-7">
+            <div className="grid gap-6">
               <Control campo="leads" label="Leads nuevos por mes (portales + WhatsApp)" valor={leads} onChange={cambiar(setLeads)} />
               <Control
                 campo="respuestaPrimeraHora"
@@ -142,8 +139,12 @@ export function Calculadora() {
                 onChange={cambiar(setVisita)}
               />
             </div>
+          </div>
+        </Reveal>
 
-            <div aria-live="polite" data-tone="dark" className="mt-7 rounded-[14px] bg-navy p-5 text-white md:p-6">
+        <Reveal className="lg:col-start-1 lg:row-start-2">
+          <div>
+            <div aria-live="polite" data-tone="dark" className="rounded-[14px] bg-navy p-5 text-white md:p-6">
               <p className="text-[15px] leading-relaxed text-white/75 md:text-[16px]">
                 Cada mes, unos{" "}
                 <CountUp alCambiar valor={sinRespuesta} className="tabular font-display text-[26px] font-extrabold text-white md:text-[30px]" />{" "}
@@ -160,6 +161,10 @@ export function Calculadora() {
               label="Quiero recuperar esas visitas"
               className="mt-5 w-full sm:w-auto"
             />
+            <p className="mt-4 text-[13px] leading-relaxed text-gris">
+              Estimación con los números que cargaste. Supone que los leads contactados a tiempo se comportan como los que ya
+              contactas hoy.
+            </p>
           </div>
         </Reveal>
       </div>

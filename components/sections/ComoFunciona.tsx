@@ -46,7 +46,7 @@ function Paso({ n, titulo, texto, ultimo }: { n: number; titulo: string; texto: 
   }, []);
 
   return (
-    <li ref={ref} className={cn("relative flex gap-5", !ultimo && "pb-10")}>
+    <li ref={ref} className={cn("relative flex gap-5", !ultimo && "pb-6")}>
       <span
         data-hilo="paso"
         className={cn(
@@ -57,8 +57,8 @@ function Paso({ n, titulo, texto, ultimo }: { n: number; titulo: string; texto: 
         {String(n).padStart(2, "0")}
       </span>
       <div className={cn("pt-1.5 transition-opacity duration-500 motion-reduce:transition-none", on ? "opacity-100" : "opacity-70")}>
-        <h3 className="font-display text-[18px] font-bold leading-snug text-white md:text-[20px]">{titulo}</h3>
-        <p className="mt-1.5 text-[15px] text-white/60 md:text-[16px]">{texto}</p>
+        <h3 className="font-display text-[17px] font-bold leading-snug text-white md:text-[18px]">{titulo}</h3>
+        <p className="mt-1 text-[14.5px] leading-relaxed text-white/60 md:text-[15px]">{texto}</p>
       </div>
     </li>
   );
@@ -67,7 +67,7 @@ function Paso({ n, titulo, texto, ultimo }: { n: number; titulo: string; texto: 
 export function ComoFunciona() {
   return (
     <Section id="como-funciona" fondo="navyMid" labelledBy="como-titulo">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-20">
         <Reveal>
           <Encabezado
             id="como-titulo"

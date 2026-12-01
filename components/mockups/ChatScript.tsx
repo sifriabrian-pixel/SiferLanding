@@ -74,7 +74,7 @@ export function ChatScript({
           <DatosEjemplo dark />
         </div>
 
-        <div className="flex h-[400px] flex-col justify-end gap-2 overflow-hidden px-3 py-4 md:h-[430px]">
+        <div className="flex h-[400px] flex-col justify-end gap-2 overflow-hidden px-3 py-4 lg:h-[390px]">
           <AnimatePresence initial={false}>
             {mensajes.slice(0, visibles).map((msg, i) => (
               <m.div

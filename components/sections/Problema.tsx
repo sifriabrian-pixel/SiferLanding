@@ -26,7 +26,7 @@ export function Problema() {
         />
       </Reveal>
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TARJETAS.map((t, i) => {
           const Icon = t.icono;
           return (
@@ -39,8 +39,8 @@ export function Problema() {
         })}
       </ul>
 
-      <Reveal className="mt-12 border-l-2 border-azul pl-6 md:mt-16">
-        <p className="max-w-[44rem] font-display text-[20px] font-bold leading-snug text-white md:text-[24px]">
+      <Reveal className="mt-8 border-l-2 border-azul pl-6 md:mt-10">
+        <p className="max-w-[44rem] font-display text-[19px] font-bold leading-snug text-white md:text-[22px]">
           &ldquo;Sé que me estoy perdiendo ventas, pero no sé exactamente dónde se rompe el proceso.&rdquo;
         </p>
         <p className="mt-3 text-[16px] text-white/60">Si así suena tu oficina, sigue leyendo.</p>

@@ -88,7 +88,7 @@ export function RecorridoLead({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn("relative rounded-[20px] border border-white/10 bg-navy-mid p-5 shadow-[0_24px_64px_rgba(0,0,0,.35)] md:p-6", className)}>
+    <div className={cn("relative rounded-[20px] border border-white/10 bg-navy-mid p-5 shadow-[0_24px_64px_rgba(0,0,0,.35)]", className)}>
       <div className="mb-4 flex items-center justify-between gap-2">
         <p className="font-display text-[14px] font-bold text-white">Recorrido de un lead</p>
         <div className="flex items-center gap-1">
@@ -124,7 +124,7 @@ export function RecorridoLead({ className }: { className?: string }) {
                   initial={reduced ? false : { opacity: 0, y: 8 }}
                   animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                   transition={{ duration: 0.35, ease: EASE }}
-                  className="relative flex gap-3 pb-4 last:pb-0"
+                  className="relative flex gap-3 pb-3 last:pb-0"
                 >
                   <span
                     className={cn(

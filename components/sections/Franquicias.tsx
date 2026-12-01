@@ -15,32 +15,37 @@ const PUNTOS: { icono: LucideIcon; titulo: string; texto: string }[] = [
 export function Franquicias() {
   return (
     <Section id="franquicias" fondo="hueso" labelledBy="franquicias-titulo">
-      <Reveal>
-        <Encabezado
-          id="franquicias-titulo"
-          eyebrow="Para franquicias"
-          titulo="Un agente de IA en el WhatsApp de cada asesor"
-          bajada="Para oficinas RE/MAX, Keller Williams, Century 21 y equipos donde cada asesor trabaja su propia cartera."
-        />
-      </Reveal>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
+        <div className="min-w-0">
+          <Reveal>
+            <Encabezado
+              id="franquicias-titulo"
+              eyebrow="Para franquicias"
+              titulo="Un agente de IA en el WhatsApp de cada asesor"
+              bajada="Para oficinas RE/MAX, Keller Williams, Century 21 y equipos donde cada asesor trabaja su propia cartera."
+            />
+          </Reveal>
 
-      <FranquiciasVisual className="mt-12 md:mt-16" />
+          <ul className="mt-7 space-y-3.5">
+            {PUNTOS.map((p, i) => {
+              const Icon = p.icono;
+              return (
+                <Reveal as="li" key={p.titulo} delay={i * 0.08} className="flex gap-3">
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-azul" strokeWidth={1.75} aria-hidden="true" />
+                  <p className="text-[15px] leading-snug text-gris-oscuro">
+                    <strong className="font-display font-bold text-texto">{p.titulo}.</strong> {p.texto}
+                  </p>
+                </Reveal>
+              );
+            })}
+          </ul>
 
-      <ul className="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-        {PUNTOS.map((p, i) => {
-          const Icon = p.icono;
-          return (
-            <Reveal as="li" key={p.titulo} delay={i * 0.08}>
-              <Icon className="h-5 w-5 text-azul" strokeWidth={1.75} aria-hidden="true" />
-              <h3 className="mt-3 font-display text-[16px] font-bold text-texto">{p.titulo}</h3>
-              <p className="mt-1.5 text-[14.5px] text-gris-oscuro">{p.texto}</p>
-            </Reveal>
-          );
-        })}
-      </ul>
+          <div className="mt-8">
+            <ButtonLink href="#precios">Ver el Plan Equipo IA</ButtonLink>
+          </div>
+        </div>
 
-      <div className="mt-12">
-        <ButtonLink href="#precios">Ver el Plan Equipo IA</ButtonLink>
+        <FranquiciasVisual className="min-w-0" />
       </div>
     </Section>
   );

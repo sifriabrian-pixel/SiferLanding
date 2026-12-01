@@ -58,7 +58,7 @@ export function HiloDelLead() {
     const secPasos = seccion(pasos[0]);
     const yEntrada = Math.max(secPasos.top + 24, ps[0].y - 56);
     const ySalida = secPasos.bottom - 36;
-    const yPanel = f.y - 28;
+    const yPanel = f.y - 16;
     const xPasos = ps[0].x;
 
     const puntos: P[] = [
