@@ -32,20 +32,6 @@ const TESTIMONIOS = [
     logo: "/assets/logos/allegralogo.png",
     empresa: "Allegra Casa Inmobiliaria",
   },
-  {
-    // REVISAR: Brian decide si queda (menciona marketing inmobiliario). El cargo es el real y no se edita.
-    cita: (
-      <>
-        &quot;El trabajo en marketing inmobiliario tuvo un impacto muy rápido en mis resultados.{" "}
-        <strong>Logré duplicar la cantidad de leads calificados con los que conversaba semanalmente</strong> y eso me permitió generar muchas
-        más ventas.&quot;
-      </>
-    ),
-    nombre: "Joaquín Maini Cuneo",
-    cargo: "Vendedor Senior Top 30 — RE/MAX Forum, Argentina",
-    logo: "/assets/logos/remaxforum.png",
-    empresa: "RE/MAX Forum",
-  },
 ];
 
 export function Testimonios() {
@@ -54,7 +40,7 @@ export function Testimonios() {
       <Reveal>
         <Encabezado id="testimonios-titulo" eyebrow="Casos" titulo="Lo que dicen las inmobiliarias" />
       </Reveal>
-      <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+      <ul className="mt-12 grid gap-5 lg:grid-cols-2">
         {TESTIMONIOS.map((t, i) => (
           <Reveal
             as="li"
