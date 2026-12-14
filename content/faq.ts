@@ -29,6 +29,11 @@ export const FAQ = [
     respuesta: "Responde con la ficha real de la propiedad en Tokko. Si un dato no está en la ficha, no lo inventa: se lo pasa al asesor.",
   },
   {
+    pregunta: "¿Y si el lead manda un audio?",
+    respuesta:
+      "Nuestro agente entiende mensajes de voz. Si alguien que busca una propiedad manda un audio largo contando lo que necesita (zona, presupuesto, plazo), lo entiende y le responde al instante con la ficha real, igual que si lo hubiera escrito.",
+  },
+  {
     pregunta: "¿Reemplaza a mis asesores?",
     respuesta: "No. Contesta, califica y agenda. La visita y el cierre son del asesor.",
   },

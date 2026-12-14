@@ -12,7 +12,7 @@ const PASOS = [
   {
     titulo: "Califica y agenda",
     texto:
-      "Pregunta lo justo (zona, presupuesto, plazo), ofrece similares si la propiedad no le cierra y agenda la visita en el calendario del asesor.",
+      "Pregunta lo justo (zona, presupuesto, plazo), entiende lo que el lead escriba o mande por audio, ofrece similares si la propiedad no le cierra y agenda la visita en el calendario del asesor.",
   },
   {
     titulo: "Se lo pasa al asesor",

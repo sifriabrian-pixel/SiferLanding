@@ -27,7 +27,7 @@ const TRABAJOS: Trabajo[] = [
     nombre: "Atención",
     etiqueta: "Entrante",
     icono: MessageCircle,
-    texto: "Responde 24/7, en menos de 60 segundos, cada mensaje que entra por WhatsApp, con la ficha real de la propiedad.",
+    texto: "Responde 24/7, en menos de 60 segundos, cada mensaje o audio que entra por WhatsApp, con la ficha real de la propiedad.",
     contacto: "Lead · Casa en Funes",
     resumen: "Ejemplo de chat: un lead pregunta a las 23:41 por una casa en Funes y el agente responde con la ficha y una pregunta de calificación.",
     chat: [
